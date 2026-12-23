@@ -1,7 +1,7 @@
-# Privacy Policy - Nights Helper
+# Privacy Policy — Nights Helper
 
-**Effective date:** December 20, 2026
-**Last updated:** December 20, 2026
+**Effective date:** December 22, 2026
+**Last updated:** December 22, 2026
 
 This Privacy Policy explains what information the Nights Helper Discord bot (the "Bot", "we", "us") collects, why it collects it, how it is stored, how long it is kept, and what choices you have. It applies to everyone who interacts with the Bot, including server owners and staff who configure it and members of any server the Bot is in.
 
@@ -12,9 +12,11 @@ By adding the Bot to a server or interacting with it, you acknowledge the practi
 ## 1. Summary
 
 - The Bot stores **what it needs to run its features**: server settings, moderation cases, appeals, tickets, reports, leveling, giveaways, partners, backups, and activity totals.
-- When **Message Logging** is on, the Bot keeps a copy of messages for **7 days** so it can log edits and deletions. Nothing else stores the content of your messages, except reported messages and the answers you give in tickets and appeals.
+- When **Message Logging** is on, the Bot keeps a copy of messages for **7 days** so it can log edits and deletions. Nothing else stores the content of your messages, except reported messages, the answers you give in tickets and appeals, and the AI memories described below.
 - When **Voice Moderation** is on, the Bot **joins voice channels and listens**. Speech is sent to **Groq** to be turned into text. Audio is never saved to disk; only the clip around a flagged phrase is posted to the case's evidence thread.
+- When **Status Rewards** is on (off until a server sets it up), the Bot checks custom statuses for an invite to that server, and gives a role for it. The status itself is never stored.
 - When an **AI feature** is on (all are off by default), the text and media involved are sent to **Google Gemini**.
+- When **AI memories** are on (off by default), the AI saves short notes about what you tell it, so it can remember them the next time you talk. You can ask it what it remembers, or to forget.
 - The Bot **does not sell, rent, or share** your data for advertising or profiling.
 - All stored data is kept in local databases on the machine that hosts the Bot.
 - Each server can turn any feature off with `/config_features`.
@@ -41,14 +43,17 @@ Each server the Bot is in has its own separate database.
 | Reports | The reported message's ID, channel, author ID, text, the IDs of the people who reported it, status, and who handled it | To show reports to staff and track them | Reporting |
 | False reports | User ID, number of dismissed reports, and the last time | To warn people who keep making false reports | Reporting |
 | AI usage | User ID, which AI feature was used, and when | To enforce per-person limits on AI use | AI |
+| AI memories | User ID, short notes the AI or staff saved about you, and when | So the AI chat can remember things you told it | AI |
+| AI blacklist | User ID, reason, length, who added it, when, and how many times the AI has blacklisted you | To stop people who misuse the AI chat from using it | AI |
 | Tickets | Ticket channel, opener's user ID, ticket type, your answers to the ticket questions, who claimed and closed it, people added to it, times, and your rating | To run and log tickets | Tickets |
 | Leveling | User ID, XP, level, and the time XP was last given | To run levels, `/rank` and `/leaderboard` | Leveling |
 | Crates | Crate types set by staff, dropped crates, and the user ID of who claimed each one | To run crate drops | Crates |
-| Giveaways | Giveaway details, the host's user ID, entrants' user IDs, winners' user IDs, and requirements | To run giveaways and pick winners | Giveaways |
+| Giveaways | Giveaway details, the host's user ID, entrants' user IDs, winners' user IDs, the user IDs of people removed from a giveaway and who removed them, and requirements | To run giveaways and pick winners | Giveaways |
 | Daily message counts | User ID, date, and number of messages sent that day | To check giveaway message requirements | Giveaways |
 | Member activity | User ID and the time of your last message | To find inactive staff | Mod Inactivity |
 | Weekly activity totals | User ID, messages sent this week, and seconds spent in voice this week | To pick Member of the Week | Member of the Week |
 | Open voice sessions | User ID and the time you joined voice | To work out voice time when you leave | Member of the Week |
+| Status rewards | User ID and the role the Bot gave you for having a server invite in your status | So the role can be removed when the invite is | Status Rewards |
 | Reaction offenses | User ID, number of banned reactions used, number of bans from them, and the last time | To punish repeat offenders | Reaction Filter |
 | Voice rooms | The room's channel IDs and the owner's user ID | To let you manage your own voice room | Voice Rooms |
 | Partners | The rep's user ID, the partner server's name, and the message IDs | To track partnerships | Partners |
@@ -63,6 +68,8 @@ Each server the Bot is in has its own separate database.
 | Voice transcripts | Checked against the server's flagged phrases. Only the transcript around a flagged phrase is kept, in the case's evidence thread. |
 | Voice join/leave events | Used for voice time, voice rooms, stages, and voice moderation. |
 | AI chat history | The last 5 turns of AI chat in each channel, held in memory so the AI can follow the conversation. Lost on restart. |
+| Custom status | When Status Rewards is on, your custom status is checked for an invite link to that server. Any invite code in it is looked up with Discord to see which server it's for. The status is not stored, logged, or sent anywhere else. |
+| Online status and activities | Discord sends these along with custom statuses. The only part used is whether you're offline, because offline members' statuses are hidden and the role is left alone. Games, Spotify and other activities are ignored. Held in memory only. |
 | Invite use | When you join, the Bot compares invite use counts to tell who invited you, for the welcome message. Held in memory only. |
 | Command interactions | When you use a slash command, button or form, Discord sends the Bot your user ID, display name, roles, and the server and channel. Used to respond and check permissions. |
 | Server membership and role data | Used to check permissions, give and remove roles, and make backups. |
@@ -73,9 +80,9 @@ The Bot does not collect or store:
 
 - Email addresses, IP addresses, phone numbers, or payment information
 - Your DMs, except your replies while answering appeal questions
-- Presence or activity information (online status, games, Spotify, and so on)
+- Presence or activity information (custom statuses, online status, games, Spotify, and so on). Section 2.2 explains how Status Rewards uses it without storing it.
 - Saved voice recordings. Audio is only held in memory, except the flagged clips posted to evidence threads.
-- Attachment files themselves. Only their names and links are stored (crate images uploaded by staff are the exception).
+- Attachment files themselves. Only their names and links are stored (crate and ticket panel images uploaded by staff are the exception).
 
 ---
 
@@ -89,6 +96,7 @@ Information is used only to provide the Bot's features:
 - **Reporting:** sending reported messages to staff, and the optional AI report review
 - **Voice Moderation:** listening for flagged phrases, punishing them, and posting evidence
 - **AI:** AI chat and AI command mode
+- **Status Rewards:** giving a role to members with an invite to the server in their status, and removing it when they take it out
 - **Tickets, Partners, Giveaways, Leveling, Crates, Member of the Week, Voice Rooms, Stages, Welcome & Leave, Boosts, Sticky Messages, Echo, Embed Sender, Custom Emojis, Mod Inactivity, Reaction Filter, and Backups**
 
 We do not use your information for advertising, marketing, or profiling. The AI report review can delete messages and give warnings or timeouts on its own; every one of these is logged as a normal moderation case that can be revoked or appealed.
@@ -101,7 +109,7 @@ Most data stays between Discord and the Bot. These features send data to an outs
 
 | Service | Feature | What is sent |
 |---|---|---|
-| Google Gemini | AI chat | Your message, your display name, the server name, and the last few turns of the chat |
+| Google Gemini | AI chat | Your message, your display name, the server name, the last few turns of the chat, the server's AI personality text, and the AI's memories about you |
 | Google Gemini | AI command mode | Your instruction, and any server info, members or channel messages the AI looks up to carry it out |
 | Google Gemini | AI report review | The reported message and the conversation around it (names, text, images, GIFs, videos, stickers, link previews), the server rules, and anonymised past case reasons with no names or IDs |
 | Groq (Whisper) | Voice Moderation | Speech audio from the voice channel the Bot is in |
@@ -117,8 +125,7 @@ The Bot requests the following privileged gateway intents from Discord:
 
 - **Message Content:** for message logging, reporting, leveling, AI chat, and the other features above
 - **Server Members:** for welcome messages, roles, backups, Member of the Week, and moderation
-
-The Bot does not request the Presence intent.
+- **Presence:** only for Status Rewards, to see whether a member's custom status has an invite to the server in it
 
 The Bot only joins voice channels when Voice Moderation is on.
 
@@ -141,6 +148,9 @@ No method of storage or transmission is completely secure. We take reasonable st
 |---|---|
 | Message cache and purge records | 7 days |
 | AI usage records | 8 days |
+| Status rewards | Until the role is removed or you leave the server |
+| AI memories | Until you ask the AI to forget them or staff delete them |
+| AI blacklist | Kept while the Bot is in the server |
 | Weekly activity totals | Deleted at each server's weekly reset (Sunday 00:00 UTC unless the server changes it) |
 | Open voice sessions | Deleted when you leave voice |
 | Voice audio | Only in memory, gone within minutes. Flagged clips stay in the evidence thread until staff delete it. |
